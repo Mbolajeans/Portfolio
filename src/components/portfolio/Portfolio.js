@@ -45,6 +45,7 @@ const items = [
             <li>Responsive design multi-support (desktop, tablette, mobile)</li>
             <li>Structure SEO optimisée (titres, hiérarchie sémantique)</li>
         </ul>
+        <a href="https://grandeurnature-paysage.fr/" target="_blank">Voir plus</a>
     `,
   },
   {
@@ -59,6 +60,7 @@ const items = [
             <li>Responsive design pour toutes résolutions</li>
             <li>Optimisation SEO (structure & performance)</li>
         </ul>
+        <a href="https://greenboyz.fr/" target="_blank">Voir plus</a>
     `,
   },
   {
@@ -72,6 +74,7 @@ const items = [
             <li>Respect des normes d’accessibilité et SEO</li>
             <li>Design responsive (desktop, tablette, mobile)</li>
         </ul>
+        <a href="https://www.bonpertuis-paper.com/" target="_blank">Voir plus</a>
     `,
   },
   {
@@ -85,6 +88,7 @@ const items = [
             <li>Amélioration SEO (titres, hiérarchie, rapidité)</li>
             <li>Responsive design tous supports</li>
         </ul>
+        <a href="https://www.bugator.com/" target="_blank">Voir plus</a>
     `,
   }
 ]
