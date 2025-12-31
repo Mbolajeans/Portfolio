@@ -59,7 +59,7 @@ function App() {
 
       {/* Section Portfolio avec Canvas uniquement sur desktop */}
       {!isMobile && (
-        <section id="Portfolio">
+        <section id="Projets">
           <Canvas shadowMap camera={{ position: [0, 0, 5], fov: 70 }}>
             <Suspense fallback={null}>
               <ParallaxProjet />
