@@ -1,9 +1,10 @@
 import './App.scss';
-import React, { Suspense, lazy, useState, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 
 import Navbar from './components/navbar/Navbar';
-import SplashCursor from './components/cursor/SplashCursor';
+import useMobile from './hooks/useMobile';
 
+const SplashCursor = lazy(() => import('./components/cursor/SplashCursor'));
 const Hero = lazy(() => import('./components/hero/Hero'));
 const Parallax = lazy(() => import('./components/parallax/Parallax'));
 const ParallaxProjet = lazy(() => import('./components/parallax2/ParallaxProjet'));
@@ -13,24 +14,39 @@ const Portfolio = lazy(() => import('./components/portfolio/Portfolio'));
 const Contact = lazy(() => import('./components/contact/Contact'));
 
 // Lazy load Canvas & Three.js uniquement si desktop
-let Canvas = () => null;
-if (typeof window !== 'undefined' && window.innerWidth >= 768) {
-  Canvas = require('@react-three/fiber').Canvas;
-}
+const Canvas = lazy(() => import('@react-three/fiber').then(m => ({ default: m.Canvas })));
 
 function App() {
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useMobile(768);
+  const [showCursor, setShowCursor] = useState(false);
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+    if (isMobile || showCursor) return undefined;
+
+    let idleCallbackId;
+    let timeoutId;
+
+    if (window.requestIdleCallback) {
+      idleCallbackId = window.requestIdleCallback(() => setShowCursor(true), { timeout: 2000 });
+    } else {
+      timeoutId = window.setTimeout(() => setShowCursor(true), 1000);
+    }
+
+    return () => {
+      if (idleCallbackId !== undefined) {
+        window.cancelIdleCallback?.(idleCallbackId);
+      }
+      window.clearTimeout(timeoutId);
+    };
+  }, [isMobile, showCursor]);
 
   return (
     <div>
-      <SplashCursor />
+      {showCursor && !isMobile && (
+        <Suspense fallback={null}>
+          <SplashCursor />
+        </Suspense>
+      )}
 
       <section id="Home">
         <Navbar />
@@ -41,8 +57,8 @@ function App() {
 
       {/* Section Services avec Canvas uniquement sur desktop */}
       {!isMobile && (
-        <section id="Services">
-          <Canvas shadowMap camera={{ position: [0, 0, 5], fov: 70 }}>
+        <section>
+          <Canvas shadows camera={{ position: [0, 0, 5], fov: 70 }}>
             <color attach="background" args={['#0c0c1d']} />
             <Suspense fallback={null}>
               <Parallax />
@@ -53,14 +69,14 @@ function App() {
       )}
 
       <Suspense fallback={<div>Chargement des services...</div>}>
-        <section className="mobile-section"><Services /></section>
+        <section id="Services" className="mobile-section"><Services /></section>
         <section className="mobile-section"><Services2 /></section>
       </Suspense>
 
       {/* Section Portfolio avec Canvas uniquement sur desktop */}
       {!isMobile && (
-        <section id="Projets">
-          <Canvas shadowMap camera={{ position: [0, 0, 5], fov: 70 }}>
+        <section>
+          <Canvas shadows camera={{ position: [0, 0, 5], fov: 70 }}>
             <Suspense fallback={null}>
               <ParallaxProjet />
             </Suspense>

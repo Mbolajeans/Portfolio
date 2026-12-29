@@ -1,4 +1,4 @@
-import {motion, scale} from 'framer-motion'
+import {motion} from 'framer-motion'
 export default function Links({ closeSidebar }) {
     const items = [
         "Home",
@@ -7,10 +7,10 @@ export default function Links({ closeSidebar }) {
         "Contact"
     ]
   return (
-    <div className="links">
+    <nav className="links" aria-label="Navigation principale">
         {items.map(item=>(
             <motion.a href={`#${item}`} key={item} whileHover={{scale:1.1}} whileTap={{scale:.9}} onClick={closeSidebar}>{item}</motion.a>
         ))}
-    </div>
+    </nav>
   )
 }

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
-import { useFrame } from 'react-three-fiber'
+import { useFrame } from '@react-three/fiber'
 import { Text, Box, useMatcapTexture, Octahedron } from '@react-three/drei'
 
 import useSlerp from './use-slerp'
@@ -166,7 +166,7 @@ export default function Parallax() {
       />
       <Title name="title" position={[0, 0, -10]} />
       <TitleCopies layers={[11]} />
-      <Mirrors layers={[0, 11]} envMap={renderTarget.texture} />
+      <Mirrors layers={[0]} envMap={renderTarget.texture} />
     </group>
   )
 }

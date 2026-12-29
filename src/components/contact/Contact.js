@@ -5,7 +5,6 @@ import emailjs from '@emailjs/browser';
 
 export default function Contact() {
      const form = useRef();
-     const formRef = useRef();
      const [error, setError] = useState(false);
      const [succes, setSucces] = useState(false);
 
@@ -38,7 +37,7 @@ export default function Contact() {
             <h1>Discutons de <br/>votre projet</h1>
             <div>
                 <h2>Mail</h2>
-                <a href="mailto:mbolajeans@gmail.com" target="_blank">mbolajeans@gmail.com</a>
+                <a href="mailto:mbolajeans@gmail.com">mbolajeans@gmail.com</a>
             </div>
             <div>
                 <h2>Adresse</h2>
@@ -46,14 +45,14 @@ export default function Contact() {
             </div>
             <div>
                 <h2>Téléphone</h2>
-                <a href="tel:+26138787592" target="_blank">+261 38 72 875 92</a>
+                <a href="tel:+261387287592">+261 38 72 875 92</a>
             </div>
         </motion.div>
         <div className="formContainer">
             <form ref={form} onSubmit={sendEmail}>
                 <input type="text" required placeholder="Nom" name="nom"></input>
                 <input type="email" required placeholder="E-mail" name="email"></input>
-                <textarea rows={8} placeholder="Message" name="message"></textarea>
+                <textarea rows={8} placeholder="Message" name="message" required></textarea>
                 <button>Envoyer</button>
                 {succes && <p className="success-message">Message envoyé avec succès !</p>}
                 {error && <p className="error-message">Une erreur est survenue. Veuillez réessayer.</p>}

@@ -1,7 +1,8 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 function SplashCursor({
+  enabled = true,
   // You can customize these props if you want
   SIM_RESOLUTION = 128,
   DYE_RESOLUTION = 1440,
@@ -21,6 +22,8 @@ function SplashCursor({
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    if (!enabled) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -1172,6 +1175,7 @@ function SplashCursor({
     updateFrame();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
+    enabled,
     SIM_RESOLUTION,
     DYE_RESOLUTION,
     CAPTURE_RESOLUTION,
@@ -1213,4 +1217,4 @@ function SplashCursor({
   );
 }
 
-export default SplashCursor;
+export default React.memo(SplashCursor);

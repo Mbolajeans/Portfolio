@@ -11,9 +11,14 @@ const Path = (props) => (
   />
 );
 
-export default function ToggleButton({ setOpen }) {
+export default function ToggleButton({ open, setOpen }) {
   return (
-    <button onClick={() => setOpen((prev) => !prev)}>
+    <button
+      type="button"
+      aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+      aria-expanded={open}
+      onClick={() => setOpen((prev) => !prev)}
+    >
       <svg width="23" height="23" viewBox="0 0 23 23">
         <Path
           variants={{

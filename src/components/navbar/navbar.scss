@@ -16,6 +16,7 @@
         }
         span{
             font-weight: bold;
+            margin-left: 70px;
             @include mobile{
                 display: none;
             }

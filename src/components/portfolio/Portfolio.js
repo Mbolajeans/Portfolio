@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react'
+import React, { useRef } from 'react'
 import './Portfolio.scss'
 import projet1 from './projet-1.jpg'
 import projet2 from './projet-2.jpg'
@@ -6,12 +6,14 @@ import projet3 from './projet-3.jpg'
 import projet4 from './projet-4.png'
 import projet5 from './projet-5.jpg'
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
+import useMobile from '../../hooks/useMobile'
 
 const items = [
   {
     id: 1,
     title: 'Conception et développement <br>de mon site portfolio',
     img: projet4,
+    imgAlt: 'Logo React utilisé pour illustrer le portfolio',
     desc: `
         <ul>
             <li>Développé from scratch avec <strong>React</strong></li>
@@ -23,20 +25,9 @@ const items = [
   },
   {
     id: 2,
-    title: 'Gestion de projet,<br>React dashboard template',
-    img: projet4,
-    desc: `
-        <ul>
-            <li><strong>Front-end :</strong> mise en relation des API (Axios) par rapport à l’interface</li>
-            <li><strong>Gestion de version :</strong> Git</li>
-            <li>Customisation des <strong>components prédéfinis</strong> du template</li>
-        </ul>
-    `,
-  },
-  {
-    id: 3,
     title: 'Site vitrine – Secteur Paysagisme <br><span>(Projet en agence)</span>',
     img: projet5,
+    imgAlt: 'Aperçu du site Grandeur Nature Paysage',
     desc: `
         <ul>
             <li>Intégration HTML5/CSS3 à partir de maquettes XD avec <strong>Bootstrap</strong> et <strong>jQuery</strong></li>
@@ -45,13 +36,14 @@ const items = [
             <li>Responsive design multi-support (desktop, tablette, mobile)</li>
             <li>Structure SEO optimisée (titres, hiérarchie sémantique)</li>
         </ul>
-        <a href="https://grandeurnature-paysage.fr/" target="_blank">Voir plus</a>
+        <a href="https://grandeurnature-paysage.fr/" target="_blank" rel="noopener noreferrer">Voir le site</a>
     `,
   },
   {
-    id: 4,
+    id: 3,
     title: 'Site e-commerce – Vente de produits CBD <br><span>(Projet en agence)</span>',
     img: projet1,
+    imgAlt: 'Aperçu du site e-commerce Greenboyz',
     desc: `
         <ul>
             <li>Intégration from scratch en HTML/CSS/JS à partir de maquettes XD (avec <strong>Bootstrap</strong> et <strong>jQuery</strong>)</li>
@@ -60,13 +52,14 @@ const items = [
             <li>Responsive design pour toutes résolutions</li>
             <li>Optimisation SEO (structure & performance)</li>
         </ul>
-        <a href="https://greenboyz.fr/" target="_blank">Voir plus</a>
+        <a href="https://greenboyz.fr/" target="_blank" rel="noopener noreferrer">Voir le site</a>
     `,
   },
   {
-    id: 5,
+    id: 4,
     title: 'Site vitrine multilingue – Industrie papier <br><span>(Projet en agence)</span>',
     img: projet2,
+    imgAlt: 'Aperçu du site Bonpertuis Paper',
     desc: `
         <ul>
             <li>Intégration HTML5/CSS3 avec <strong>Bootstrap</strong> et <strong>jQuery</strong> depuis maquettes XD</li>
@@ -74,13 +67,13 @@ const items = [
             <li>Respect des normes d’accessibilité et SEO</li>
             <li>Design responsive (desktop, tablette, mobile)</li>
         </ul>
-        <a href="https://www.bonpertuis-paper.com/" target="_blank">Voir plus</a>
     `,
   },
   {
-    id: 6,
+    id: 5,
     title: 'Refonte WordPress – Produit anti-nuisibles <br><span>(Projet en agence)</span>',
     img: projet3,
+    imgAlt: 'Aperçu du site Bugator',
     desc: `
         <ul>
             <li>Refonte graphique et structurelle sous <strong>WordPress + Elementor</strong></li>
@@ -88,24 +81,14 @@ const items = [
             <li>Amélioration SEO (titres, hiérarchie, rapidité)</li>
             <li>Responsive design tous supports</li>
         </ul>
-        <a href="https://www.bugator.com/" target="_blank">Voir plus</a>
+        <a href="https://www.bugator.com/" target="_blank" rel="noopener noreferrer">Voir le site</a>
     `,
   }
 ]
 
 const Single = ({ item }) => {
   const ref = useRef()
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768)
-    }
-
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    return () => window.removeEventListener('resize', checkMobile)
-  }, [])
+  const isMobile = useMobile(768)
 
   const { scrollYProgress } = useScroll({ target: ref })
   const y = useTransform(scrollYProgress, [0, 1], [-300, 300])
@@ -115,7 +98,7 @@ const Single = ({ item }) => {
       <div className="container">
         <div className="wrapper">
           <div className="imgContainer" ref={ref}>
-            <img src={item.img} alt="" />
+            <img src={item.img} alt={item.imgAlt} loading="lazy" decoding="async" />
           </div>
           <motion.div
             className="textContainer"
@@ -130,7 +113,9 @@ const Single = ({ item }) => {
   )
 }
 
-export default function Portfolio() {
+const MemoizedSingle = React.memo(Single);
+
+export default React.memo(function Portfolio(){
   const ref = useRef()
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -142,14 +127,14 @@ export default function Portfolio() {
   })
 
   return (
-    <div className="portfolio" ref={ref}>
+    <div className="portfolio" id="Projets" ref={ref}>
       <div className="progress">
-        <h1>Listes Projets</h1>
+        <h1>Mes projets</h1>
         <motion.div style={{ scaleX }} className="progressBar"></motion.div>
       </div>
       {items.map((item) => (
-        <Single item={item} key={item.id} />
+        <MemoizedSingle item={item} key={item.id} />
       ))}
     </div>
   )
-}
+});

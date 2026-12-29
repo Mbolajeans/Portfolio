@@ -26,7 +26,7 @@ export default function Hero() {
               <h2>Mbola Jean Ranaivoson</h2>
               <h1>Développeur Web Front-End</h1>
               <div className='buttons'>
-                <a href='#Portfolio'>Voir les dernières projets</a>
+                <a href='#Projets'>Voir les derniers projets</a>
                 <a href={cv} download>
                   Curriculum vitae
                   <img src={download} alt="Télécharger" width="16" height="16" />
@@ -54,7 +54,8 @@ export default function Hero() {
             alt="Mbola Jean"
             width="300"
             height="300"
-            loading="lazy"
+            loading="eager"
+            fetchPriority="high"
             style={{ borderRadius: '50%' }}
           />
         </div>
@@ -107,7 +108,7 @@ function AnimatedButtons({ cv, download }) {
       whileInView={{ x: 0, opacity: 1 }}
       transition={{ delay: 0.5 }}
     >
-      <a href='#Portfolio'>Voir les dernières projets</a>
+      <a href='#Projets'>Voir les derniers projets</a>
       <a href={cv} download>
         Curriculum vitae
         <img src={download} alt="Télécharger" width="16" height="16" />

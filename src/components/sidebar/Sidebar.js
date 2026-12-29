@@ -48,12 +48,13 @@ export default function Sidebar() {
     <motion.div
       className="sidebar"
       animate={open ? "open" : "closed"}
+      initial="closed"
       ref={sidebarRef}
     >
       <motion.div className="bg" variants={variants}>
         <Links closeSidebar={() => setOpen(false)} />
       </motion.div>
-      <ToggleButton setOpen={setOpen} />
+      <ToggleButton open={open} setOpen={setOpen} />
     </motion.div>
   );
 }
