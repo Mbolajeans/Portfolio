@@ -50,3 +50,20 @@
         }
     }
 }
+@media screen and (min-width: 768px) and (max-width: 1440px) {
+    .navbar{
+        .wrapper{
+            padding: 0 24px;
+        }
+    }
+}
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+    .navbar{
+        .wrapper{
+            padding: 0 24px;
+            span{
+                margin-left: 100px;
+            }
+        }
+    }
+}

@@ -92,6 +92,7 @@
         flex-wrap: wrap;
         gap:20px;
         justify-content: center;
+        padding: 0 clamp(16px, 2vw, 32px);
         @include mobile{
             opacity: 1 !important;
             transform: none !important;
@@ -129,6 +130,67 @@
             }
             a:hover{
                 background: #fccc7a;
+            }
+        }
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+    .services{
+        height: auto;
+        min-height: 100vh;
+        padding: 3rem 0;
+        .TextContainer{
+            flex: none;
+            align-self: stretch;
+            p{
+                padding: 0 1rem;
+                font-size: 17px;
+                br{
+                    display: none;
+                }
+            }
+            @media (min-width: 1200px) and (max-width: 1366px) {
+                .services{
+                    .TitleContainer{
+                        .titre{
+                            gap: 24px;
+                        }
+                        h1{
+                            width: auto;
+                            flex: 1;
+                            font-size: clamp(42px, 4.7vw, 64px);
+                            line-height: 1.15;
+                        }
+                    }
+                }
+            }
+        }
+        .wrapper{
+            width: 100%;
+            max-width: 100%;
+            padding: 0 1rem;
+        }
+        .TitleContainer{
+            flex: none;
+            .titre{
+                flex-direction: column;
+                gap: 0;
+            }
+            h1{
+                width: 100%;
+                font-size: clamp(38px, 5vw, 52px);
+                line-height: 1.15;
+                text-align: center;
+            }
+        }
+        .ListContainer{
+            flex: none;
+            width: 100%;
+            gap: 16px;
+            margin-top: 1.5rem;
+            .box{
+                width: calc(50% - 8px);
             }
         }
     }
